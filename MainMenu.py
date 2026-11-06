@@ -6,7 +6,7 @@ class MainMenu(QMenuBar):
         super().__init__(parent)
         self.__file_menu = file_menu = self.addMenu("File")
 
-
+        
         file_menu.addSeparator()
         self.__quit_action = act = file_menu.addAction("Quit")
         act.triggered.connect(self._show_quit_dialog)
