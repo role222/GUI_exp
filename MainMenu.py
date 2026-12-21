@@ -1,8 +1,9 @@
 from PySide6.QtWidgets import QMenuBar, QMessageBox, QApplication
-from PySide6.QtCore import Slot
-import element_editor_dialog
+from PySide6.QtCore import Signal, Slot
 
 class MainMenu(QMenuBar):
+    add_requested = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.__file_menu = file_menu = self.addMenu("File")
@@ -15,16 +16,28 @@ class MainMenu(QMenuBar):
         self.__about_menu = am = self.addMenu(self.tr("About"))
         self.__about_action = act = am.addAction(self.tr("About..."))
         act.triggered.connect(self._show_about_app)
-
         self.__aboutQt_action = act = am.addAction(self.tr("About Qt..."))
         act.triggered.connect(self._show_aboutQt)
 
-        self.__element_editor = act = self.addAction(self.tr("Element editor"))
+        self.__elements = am = self.addMenu(self.tr("Elements"))
+        self.__element_add = act = am.addAction(self.tr("Add"))
+        act.triggered.connect(self._show_element_adder)
+        self.__element_edit = act = am.addAction(self.tr("Edit chosen"))
         act.triggered.connect(self._show_element_editor)
+        self.__element_delete = act = am.addAction(self.tr("Delete chosen"))
+        act.triggered.connect(self._show_element_deleter)
+
+    @Slot()
+    def _show_element_adder(self):
+        self.add_requested.emit()
 
     @Slot()
     def _show_element_editor(self):
-        element_editor_dialog.Dialog(self)
+        pass
+
+    @Slot()
+    def _show_element_deleter(self):
+        pass
        
     @Slot()
     def _show_about_app(self):

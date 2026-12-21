@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QMainWindow
+from PySide6.QtWidgets import QMainWindow, QDialog
 from MainMenu import MainMenu
 from PySide6.QtCore import Slot, Signal
 
@@ -12,3 +12,11 @@ class MainWindow(QMainWindow):
 
         self.__menu_bar = mnu = MainMenu(self)
         self.setMenuBar(mnu)
+
+        mnu.add_requested.connect(self.add_element)
+
+    @Slot()
+    def add_element(self):
+        dialog = element_editor_dialog.Dialog(self)
+        if dialog.exec() != QDialog.Accepted:
+            return
