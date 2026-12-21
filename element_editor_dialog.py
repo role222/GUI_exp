@@ -11,7 +11,6 @@ class Content(QFrame):
         lay = QVBoxLayout(self)
 
         line = QHBoxLayout()
-        lay.addLayout(line)
 
         cell = QVBoxLayout()
         #cell.setSpacing(0)
@@ -28,6 +27,8 @@ class Content(QFrame):
         self.__elem_type_combo = etc = QComboBox(self)
         cell.addWidget(lbl)
         cell.addWidget(etc)
+
+        lay.addLayout(line)
 
 class Buttons(QFrame):
 

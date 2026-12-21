@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QMenuBar, QMessageBox, QApplication
 from PySide6.QtCore import Slot
+import element_editor_dialog
 
 class MainMenu(QMenuBar):
     def __init__(self, parent=None):
@@ -18,6 +19,13 @@ class MainMenu(QMenuBar):
         self.__aboutQt_action = act = am.addAction(self.tr("About Qt..."))
         act.triggered.connect(self._show_aboutQt)
 
+        self.__element_editor = act = self.addAction(self.tr("Element editor"))
+        act.triggered.connect(self._show_element_editor)
+
+    @Slot()
+    def _show_element_editor(self):
+        element_editor_dialog.Dialog(self)
+       
     @Slot()
     def _show_about_app(self):
         QMessageBox.about(self, self.tr("About SmthApp"), self.tr("S.E.W.H. with Pyside6"))

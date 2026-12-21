@@ -12,10 +12,3 @@ class MainWindow(QMainWindow):
 
         self.__menu_bar = mnu = MainMenu(self)
         self.setMenuBar(mnu)
-
-        self.__dialog_test = act = mnu.addAction(self.tr('dialog'))
-        act.triggered.connect(self.dialog_test)
-
-
-    def dialog_test(self):
-        dia = element_editor_dialog.Dialog(self)
