@@ -1,3 +1,5 @@
+#!/bin/python3
+
 import sys
 from Application import Application
 from MainWindow import MainWindow

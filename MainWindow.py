@@ -18,4 +18,4 @@ class MainWindow(QMainWindow):
 
 
     def dialog_test(self):
-        dia = element_editor_dialog.Dialog()
+        dia = element_editor_dialog.Dialog(self)
