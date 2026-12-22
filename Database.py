@@ -1,6 +1,6 @@
 
 
-TYPE = ("Source", "Resistor", "Key")
+TYPES = ("Source", "Resistor", "Key")
 PARAMETRS = {
     "Source":{
         "U": float
@@ -14,7 +14,7 @@ PARAMETRS = {
 }
 
 class Element:
-    def __init__(self, x_start = 0, y_start = 0, x_end = 0, y_end = 0, element_type = TYPE[0], characteristic = "U=0", note = "", id = None):
+    def __init__(self, x_start = 0, y_start = 0, x_end = 0, y_end = 0, element_type = TYPES[0], characteristic = "U=0", note = "", id = None):
         self.x_start = int(x_start)
         self.y_start = int(y_start)
         self.x_end = int(x_end)

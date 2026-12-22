@@ -1,6 +1,12 @@
-from PySide6.QtWidgets import QDialog, QFrame, QPushButton, QLabel, QTextEdit, QLineEdit, QComboBox
+from PySide6.QtWidgets import QDialog, QFrame, QPushButton, QLabel, QDoubleSpinBox, QSpinBox, QCheckBox, QComboBox
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
 from PySide6.QtCore import Slot, Signal
+from Database import TYPES, PARAMETRS
+
+PARAMETER_WIDGETS = {
+    float: QDoubleSpinBox,
+    bool: QCheckBox,
+}
 
 class Content(QFrame):
 
@@ -11,24 +17,30 @@ class Content(QFrame):
         lay = QVBoxLayout(self)
 
         line = QHBoxLayout()
-
-        cell = QVBoxLayout()
-        #cell.setSpacing(0)
-        line.addLayout(cell)
-        self.__elem_label = lbl = QLabel(self.tr("Element label"), self)
-        self.__elem_name_edit = ene = QLineEdit(self)
-        cell.addWidget(lbl)
-        cell.addWidget(ene)
-
-        cell = QVBoxLayout()
-        #cell.setSpacing(0)
-        line.addLayout(cell)
-        self.__elem_type_label = lbl = QLabel(self.tr("Element type"), self)
-        self.__elem_type_combo = etc = QComboBox(self)
-        cell.addWidget(lbl)
-        cell.addWidget(etc)
-
+        self.__elm_lable = lbl = QLabel(self.tr("Element type:"))
+        self.__element_type_select = ets = QComboBox(self)
+        for element_type in TYPES:
+            ets.addItem(self.tr(element_type), element_type)
+        line.addWidget(lbl)
+        line.addWidget(ets)
         lay.addLayout(line)
+
+        # cell = QVBoxLayout()
+        # #cell.setSpacing(0)
+        # line.addLayout(cell)
+        # self.__elem_label = lbl = QLabel(self.tr("Element label"), self)
+        # self.__elem_name_edit = ene = QLineEdit(self)
+        # cell.addWidget(lbl)
+        # cell.addWidget(ene)
+
+        # cell = QVBoxLayout()
+        # #cell.setSpacing(0)
+        # line.addLayout(cell)
+        # self.__elem_type_label = lbl = QLabel(self.tr("Element type"), self)
+        # self.__elem_type_combo = etc = QComboBox(self)
+        # cell.addWidget(lbl)
+        # cell.addWidget(etc)
+
 
 class Buttons(QFrame):
 
