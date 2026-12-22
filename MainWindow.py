@@ -2,7 +2,7 @@ from PySide6.QtWidgets import QMainWindow, QDialog
 from MainMenu import MainMenu
 from PySide6.QtCore import Slot, Signal
 
-import element_editor_dialog
+import Dialog
 
 class MainWindow(QMainWindow):
     def __init__(self, parent=None):
@@ -17,6 +17,6 @@ class MainWindow(QMainWindow):
 
     @Slot()
     def add_element(self):
-        dialog = element_editor_dialog.Dialog(self)
+        dialog = Dialog.Dialog(self)
         if dialog.exec() != QDialog.Accepted:
             return
