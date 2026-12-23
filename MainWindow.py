@@ -20,3 +20,5 @@ class MainWindow(QMainWindow):
         dialog = Dialog.Dialog(self)
         if dialog.exec() != QDialog.Accepted:
             return
+        element = dialog.get_element()
+        print(element.element_type)

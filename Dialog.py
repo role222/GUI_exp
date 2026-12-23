@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QDialog, QFrame, QPushButton, QLabel, QDoubleSpinBox, QSpinBox, QCheckBox, QComboBox, QFormLayout
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
 from PySide6.QtCore import Slot, Signal
-from Database import TYPES, PARAMETRS
+from Database import TYPES, PARAMETRS, Element
 
 PARAMETER_WIDGETS = {
     float: QDoubleSpinBox,
@@ -60,7 +60,25 @@ class Content(QFrame):
         for name, value_type in PARAMETRS[element_type].items():
             self.__characteristics_widget[name] = widget = PARAMETER_WIDGETS[value_type](self)
             self.__characteristics.addRow(name, widget)
-            
+
+    def get_element(self):
+        characteristics = ""
+        for name, widget in self.__characteristics_widget.items():
+            if isinstance(widget, QCheckBox):
+                value = widget.isChecked()
+            else:
+                value = widget.value()
+            data = f"{name}={value};"
+            characteristics = characteristics + data
+
+        return Element(
+            x_start=self.__start_x_spin_box.value(),
+            y_start=self.__start_y_spin_box.value(),
+            x_end=self.__end_x_spin_box.value(),
+            y_end=self.__end_y_spin_box.value(),
+            element_type=self.__element_type_select.currentData(),
+            characteristics=characteristics,
+        )          
 
 class Buttons(QFrame):
     accepted = Signal()
@@ -94,3 +112,6 @@ class Dialog(QDialog):
 
         self.__buttons.accepted.connect(self.accept)
         self.__buttons.rejected.connect(self.reject)
+        
+    def get_element(self):
+        return self.__content.get_element()
