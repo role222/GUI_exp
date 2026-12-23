@@ -67,15 +67,15 @@ class Content(QFrame):
             self.__end_y_spin_box.setValue(element.y_end)
             self.__note_text.setText(element.note)
 
-            data = element.characteristics[:-1].split(";")
-            for elem in data:
-                smth = elem.split("=")
-                if PARAMETRS[element.element_type][smth[0]] == bool:
-                    if smth[1] == "True":
-                        self.__characteristics_widget[smth[0]].setChecked(True)
+            characterestics = element.characteristics[:-1].split(";")
+            for single_data_row in characterestics:
+                single_data_parts = single_data_row.split("=")
+                if PARAMETRS[element.element_type][single_data_parts[0]] == bool:
+                    if single_data_parts[1] == "True":
+                        self.__characteristics_widget[single_data_parts[0]].setChecked(True)
                 else:
-                    state = PARAMETRS[element.element_type][smth[0]](smth[1])
-                    self.__characteristics_widget[smth[0]].setValue(state)
+                    state = PARAMETRS[element.element_type][single_data_parts[0]](single_data_parts[1])
+                    self.__characteristics_widget[single_data_parts[0]].setValue(state)
 
     @Slot(int)
     def _on_element_type_changed(self, index):

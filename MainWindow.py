@@ -36,8 +36,8 @@ class MainWindow(QMainWindow):
         if element is None:
                 QMessageBox.information(
                     self,
-                    self.tr('Редактирование'),
-                    self.tr('Выберите изделие в списке.')
+                    self.tr('Edit'),
+                    self.tr('Choose element to edit')
                 )
                 return
         dialog = Dialog.Dialog(self, element)
