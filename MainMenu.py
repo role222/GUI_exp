@@ -3,6 +3,7 @@ from PySide6.QtCore import Signal, Slot
 
 class MainMenu(QMenuBar):
     add_requested = Signal()
+    edit_requested = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -33,7 +34,7 @@ class MainMenu(QMenuBar):
 
     @Slot()
     def _show_element_editor(self):
-        pass
+        self.edit_requested.emit()
 
     @Slot()
     def _show_element_deleter(self):

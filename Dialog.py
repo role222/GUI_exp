@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QDialog, QFrame, QPushButton, QLabel, QDoubleSpinBox, QSpinBox, QCheckBox, QComboBox, QFormLayout
+from PySide6.QtWidgets import QDialog, QFrame, QPushButton, QLabel, QDoubleSpinBox, QSpinBox, QCheckBox, QComboBox, QFormLayout, QLineEdit
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
 from PySide6.QtCore import Slot, Signal
 from Database import TYPES, PARAMETRS, Element
@@ -10,7 +10,7 @@ PARAMETER_WIDGETS = {
 
 class Content(QFrame):
 
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, element=None):
         super().__init__(parent)
         self.setWindowTitle(self.tr("Element editor"))
 
@@ -49,6 +49,34 @@ class Content(QFrame):
         line.addWidget(eysb)
         lay.addLayout(line)
 
+        line = QHBoxLayout()
+        self.__note_lable = lbl = QLabel(self.tr("Note:"))
+        self.__note_text  = txt = QLineEdit(self)
+        line.addWidget(lbl)
+        line.addWidget(txt)
+        lay.addLayout(line)
+
+        if element is not None:
+            index = self.__element_type_select.findData(element.element_type)
+            if index >= 0:
+                self.__element_type_select.setCurrentIndex(index)
+
+            self.__start_x_spin_box.setValue(element.x_start)
+            self.__start_y_spin_box.setValue(element.y_start)
+            self.__end_x_spin_box.setValue(element.x_end)
+            self.__end_y_spin_box.setValue(element.y_end)
+            self.__note_text.setText(element.note)
+
+            data = element.characteristics[:-1].split(";")
+            for elem in data:
+                smth = elem.split("=")
+                if PARAMETRS[element.element_type][smth[0]] == bool:
+                    if smth[1] == "True":
+                        self.__characteristics_widget[smth[0]].setChecked(True)
+                else:
+                    state = PARAMETRS[element.element_type][smth[0]](smth[1])
+                    self.__characteristics_widget[smth[0]].setValue(state)
+
     @Slot(int)
     def _on_element_type_changed(self, index):
         element_type = self.__element_type_select.itemData(index)
@@ -72,12 +100,13 @@ class Content(QFrame):
             characteristics = characteristics + data
 
         return Element(
-            x_start=self.__start_x_spin_box.value(),
-            y_start=self.__start_y_spin_box.value(),
-            x_end=self.__end_x_spin_box.value(),
-            y_end=self.__end_y_spin_box.value(),
-            element_type=self.__element_type_select.currentData(),
-            characteristics=characteristics,
+            x_start = self.__start_x_spin_box.value(),
+            y_start = self.__start_y_spin_box.value(),
+            x_end = self.__end_x_spin_box.value(),
+            y_end = self.__end_y_spin_box.value(),
+            element_type = self.__element_type_select.currentData(),
+            characteristics = characteristics,
+            note = self.__note_text.text()
         )          
 
 class Buttons(QFrame):
@@ -100,11 +129,11 @@ class Buttons(QFrame):
 
 class Dialog(QDialog):
 
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, element=None):
         super().__init__(parent)
 
-        self.__content = Content(parent=self)
-        self.__buttons = Buttons(parent=self)
+        self.__content = Content(self, element)
+        self.__buttons = Buttons(self)
 
         lay = QVBoxLayout(self)
         lay.addWidget(self.__content)
